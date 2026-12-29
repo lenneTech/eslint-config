@@ -28,7 +28,7 @@ jobs:
         os: [ubuntu-latest]
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
         with:
           fetch-depth: 0
       - run: |
@@ -39,16 +39,16 @@ jobs:
         env:
           GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
       - name: Setup Node
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@3235b876344d2a9aa001b8d1453c930bba69e610 # v3
         with:
           cache: "npm"
           node-version: ${{ matrix.node }}
           registry-url: "https://registry.npmjs.org/"
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2
         with:
           fetch-depth: 3
       - name: Install dependencies
-        run: npm install
+        run: npm ci --ignore-scripts
       # Trusted Publishing needs npm >= 11.5.1. npm 12 is the major the lenneTech base packages
       # publish with through OIDC. Pinned to that major, not `@latest`, so a new npm major never
       # reaches a release run without having been tried first.
